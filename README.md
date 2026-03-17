@@ -10,15 +10,6 @@ A performance-driven portfolio showcasing projects, skills, and real-world probl
 
 ---
 
-## 🔗 Live Portfolio
-<p align="center">
-  <a href="https://your-portfolio-link.com" target="_blank">
-    <img src="https://img.shields.io/badge/Visit%20Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
-  </a>
-</p>
-
----
-
 ## 🧠 About This Project
 
 This portfolio is not just a website — it is a **professional representation of my engineering mindset**.
