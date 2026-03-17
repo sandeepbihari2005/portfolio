@@ -1,46 +1,50 @@
-# 👨‍💻 Sandeep Bihari | Portfolio
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1f1c2c,100:928dab&height=180&section=header&text=Sandeep%20Bihari&fontSize=40&fontColor=ffffff&animation=fadeIn"/>
+</p>
 
-> 🚀 A high-performance, modern developer portfolio built to showcase real-world projects, technical skills, and problem-solving ability.
+<h2 align="center">🚀 Developer Portfolio</h2>
+
+<p align="center">
+A performance-driven portfolio showcasing projects, skills, and real-world problem-solving ability.
+</p>
 
 ---
 
-## 🎯 Purpose
+## 🔗 Live Portfolio
+<p align="center">
+  <a href="https://your-portfolio-link.com" target="_blank">
+    <img src="https://img.shields.io/badge/Visit%20Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
+  </a>
+</p>
 
-This portfolio is designed to:
-- Present my technical skills in a structured way  
-- Highlight real-world projects and implementations  
-- Demonstrate clean UI/UX and performance-focused development  
-- Act as a central hub for recruiters and collaborators  
+---
+
+## 🧠 About This Project
+
+This portfolio is not just a website — it is a **professional representation of my engineering mindset**.
+
+It focuses on:
+- Clean architecture  
+- Scalable frontend structure  
+- Performance optimization  
+- User-centric design  
 
 ---
 
 ## ⚙️ Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript  
-- **Framework:** Vite , React 
-- **Styling:** Tailwind CSS  
-- **Build Tool:** Vite (for fast development & optimized build)  
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js,tailwind,vite,git,github" />
+</p>
 
 ---
 
-## 🧠 What Makes This Project Stand Out
+## 💡 Key Highlights
 
-✔️ Clean and minimal UI focused on readability  
-✔️ Fully responsive across all devices  
-✔️ Optimized performance and fast load times  
-✔️ Structured and scalable codebase  
-✔️ Industry-level project presentation approach  
-
----
-
-## 📂 Key Sections
-
-- **Hero Section** → Quick introduction  
-- **About Me** → Background & goals  
-- **Projects** → Real implementations  
-- **Skills** → Tech stack overview  
-- **Contact** → Easy communication  
+- ⚡ Fast and optimized (Vite-powered)
+- 📱 Fully responsive across all devices
+- 🎯 Minimal and distraction-free UI
+- 🧩 Modular and maintainable code structure
+- 🔍 Designed with recruiter-first perspective
 
 ---
-
-## 🚀 Getting Started
