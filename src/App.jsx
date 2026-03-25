@@ -1,18 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
-// We will build these components in upcoming steps
+// Eagerly loaded components (above the fold)
 import Navbar from './components/Navbar';
 import Hero from './components/sections/Hero';
-import About from './components/sections/About';
-import Skills from './components/sections/Skills';
-import Projects from './components/sections/Projects';
-import Experience from './components/sections/Experience';
-import Certificates from './components/sections/Certificates';
-import GithubStats from './components/sections/GithubStats';
-import Contact from './components/sections/Contact';
 import Footer from './components/Footer';
 import ParticlesBackground from './components/ui/ParticlesBackground';
+
+// Lazy loaded components (below the fold)
+const About = lazy(() => import('./components/sections/About'));
+const Skills = lazy(() => import('./components/sections/Skills'));
+const Projects = lazy(() => import('./components/sections/Projects'));
+const Experience = lazy(() => import('./components/sections/Experience'));
+const Certificates = lazy(() => import('./components/sections/Certificates'));
+const GithubStats = lazy(() => import('./components/sections/GithubStats'));
+const Contact = lazy(() => import('./components/sections/Contact'));
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -29,7 +31,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1500); // 1.5s loading screen
+    }, 500); // reduced from 1500ms for faster initial appearance
     return () => clearTimeout(timer);
   }, []);
 
@@ -46,7 +48,7 @@ function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-transparent transition-colors duration-300">
+    <div className="relative min-h-screen bg-transparent transition-colors duration-300 overflow-x-hidden">
       {/* Interactive Particle Background Element */}
       <ParticlesBackground />
       
@@ -62,13 +64,15 @@ function App() {
       {/* Main Content Sections */}
       <main className="relative z-10 flex flex-col items-center w-full">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Certificates />
-        <GithubStats />
-        <Contact />
+        <Suspense fallback={<div className="h-32 flex items-center justify-center text-teal-500">Loading...</div>}>
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Certificates />
+          <GithubStats />
+          <Contact />
+        </Suspense>
       </main>
       
       {/* Footer */}
