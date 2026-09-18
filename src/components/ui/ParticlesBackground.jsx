@@ -5,14 +5,20 @@ import { useDarkMode } from "../../hooks/useDarkMode";
 
 const ParticlesBackground = () => {
   const [init, setInit] = useState(false);
-  const [isDark] = useDarkMode(); // Make particles color depend on theme
+  const [isDark] = useDarkMode();
 
   useEffect(() => {
+    let mounted = true;
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
     }).then(() => {
-      setInit(true);
+      if (mounted) {
+        setInit(true);
+      }
     });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const options = useMemo(
@@ -22,25 +28,24 @@ const ParticlesBackground = () => {
           value: "transparent",
         },
       },
-      fpsLimit: 60, // Reduced from 120 so it doesn't drain battery or cause lag
+      fpsLimit: 60,
       interactivity: {
         events: {
           onClick: {
-            enable: true,
-            mode: "push",
+            enable: false,
           },
           onHover: {
             enable: true,
-            mode: "repulse",
+            mode: "grab",
           },
+          resize: true,
         },
         modes: {
-          push: {
-            quantity: 3, // Reduced from 4
-          },
-          repulse: {
-            distance: 100,
-            duration: 0.4,
+          grab: {
+            distance: 120,
+            links: {
+              opacity: 0.5,
+            },
           },
         },
       },
@@ -50,29 +55,30 @@ const ParticlesBackground = () => {
         },
         links: {
           color: isDark ? "#2dd4bf" : "#0d9488",
-          distance: 150,
+          distance: 140,
           enable: true,
-          opacity: 0.3,
+          opacity: 0.25,
           width: 1,
         },
         move: {
           direction: "none",
           enable: true,
           outModes: {
-            default: "bounce",
+            default: "out",
           },
           random: false,
-          speed: 1, // Reduced from 1.5
+          speed: 0.8,
           straight: false,
         },
         number: {
           density: {
             enable: true,
+            area: 900,
           },
-          value: 40, // Reduced from 80 for desktop, it was too heavy
+          value: 30,
         },
         opacity: {
-          value: 0.3, // Subtle
+          value: 0.35,
         },
         shape: {
           type: "circle",
@@ -81,10 +87,10 @@ const ParticlesBackground = () => {
           value: { min: 1, max: 2 },
         },
       },
-      detectRetina: false, // Disabled retina detection. It quadruples particles count/size which kills mobile devices.
+      detectRetina: false,
       fullScreen: {
         enable: false,
-        zIndex: 0
+        zIndex: -10,
       },
       responsive: [
         {
@@ -92,34 +98,33 @@ const ParticlesBackground = () => {
           options: {
             particles: {
               number: {
-                value: 15, // Ultra low for mobile
+                value: 12,
               },
               links: {
-                enable: false, // Disable links on mobile for massive performance boost
+                enable: false,
               },
-              size: {
-                value: { min: 1, max: 2 },
-              }
             },
-            fpsLimit: 30, // Limit to 30 FPS on mobile to avoid heating and lagging
-          }
-        }
-      ]
+            fpsLimit: 30,
+          },
+        },
+      ],
     }),
     [isDark],
   );
 
   if (init) {
     return (
-      <Particles
-        id="tsparticles"
-        className="absolute inset-0 w-full h-full -z-10"
-        options={options}
-      />
+      <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <Particles
+          id="tsparticles"
+          className="w-full h-full"
+          options={options}
+        />
+      </div>
     );
   }
 
-  return <></>;
+  return null;
 };
 
 export default ParticlesBackground;

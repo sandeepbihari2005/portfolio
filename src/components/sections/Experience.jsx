@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Award, BookOpen, Calendar } from 'lucide-react';
+import { Briefcase, Calendar } from 'lucide-react';
 
 const timelineData = [
   {

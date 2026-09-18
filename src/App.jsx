@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 // Eagerly loaded components (above the fold)
@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/sections/Hero';
 import Footer from './components/Footer';
 import ParticlesBackground from './components/ui/ParticlesBackground';
+import AskSandeepAI from './components/ai/AskSandeepAI';
 
 // Lazy loaded components (below the fold)
 const About = lazy(() => import('./components/sections/About'));
@@ -17,8 +18,6 @@ const GithubStats = lazy(() => import('./components/sections/GithubStats'));
 const Contact = lazy(() => import('./components/sections/Contact'));
 
 function App() {
-  const [loading, setLoading] = useState(true);
-  
   // Highlighting scroll progress
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -26,26 +25,6 @@ function App() {
     damping: 30,
     restDelta: 0.001
   });
-
-  // Smooth loading simulation
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 500); // reduced from 1500ms for faster initial appearance
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-slate-900">
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="h-16 w-16 border-t-4 border-b-4 border-teal-500 rounded-full"
-        />
-      </div>
-    );
-  }
 
   return (
     <div className="relative min-h-screen bg-transparent transition-colors duration-300 overflow-x-hidden">
@@ -77,6 +56,9 @@ function App() {
       
       {/* Footer */}
       <Footer />
+
+      {/* Floating Ask Sandeep AI Assistant */}
+      <AskSandeepAI />
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code, Zap, Trophy, GraduationCap, Brain, ShieldCheck, ArrowRight } from 'lucide-react';
-import { Link } from 'react-scroll';
 
 const highlights = [
   { icon: <GraduationCap className="w-5 h-5" />, label: 'Education', value: 'B.Tech @ GIET University', color: 'text-teal-400', bg: 'bg-teal-500/10 border-teal-500/20' },
